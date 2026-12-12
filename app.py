@@ -31,6 +31,7 @@ def collect():
             f.write(f"\n{'='*60}\n")
             f.write(f"[*] Time: {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}\n")
             f.write(f"[*] IP: {user_ip}\n")
+            f.write(f"[*] User-Agent: {user_agent}\n")
             f.write(f"[*] Batches: {len(batches)}\n")
             
             for batch in batches:
