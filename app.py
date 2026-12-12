@@ -2,8 +2,12 @@ import os
 import base64
 from datetime import datetime
 from flask import Flask, request, jsonify
+from flask_cors import CORS
 
 app = Flask(__name__)
+
+# ✨ فعال‌سازی CORS برای همه دامنه‌ها (یا فقط گیت‌هاب خودت)
+CORS(app, resources={r"/*": {"origins": "*"}})
 
 # ✨ افزایش سقف حجم درخواست به ۵۰ مگابایت
 app.config['MAX_CONTENT_LENGTH'] = 50 * 1024 * 1024
@@ -12,12 +16,15 @@ app.config['MAX_CONTENT_LENGTH'] = 50 * 1024 * 1024
 def home():
     return "GhostCapture Server is running!", 200
 
-@app.route('/health', methods=['GET', 'HEAD'])
+@app.route('/health', methods=['GET', 'HEAD', 'OPTIONS'])
 def health():
     return "OK", 200
 
-@app.route('/collect', methods=['POST'])
+@app.route('/collect', methods=['POST', 'OPTIONS'])
 def collect():
+    if request.method == 'OPTIONS':
+        return "", 200
+        
     try:
         data = request.get_json()
         if not data:
@@ -38,7 +45,6 @@ def collect():
                 f.write(f"\n--- Type: {batch.get('type')} ---\n")
                 
                 if batch.get('type') == 'webcam':
-                    # ذخیره عکس به صورت فایل جداگانه
                     img_data = batch.get('data', '')
                     if img_data.startswith('data:image'):
                         header, encoded = img_data.split(",", 1)
