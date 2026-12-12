@@ -6,10 +6,10 @@ from flask_cors import CORS
 
 app = Flask(__name__)
 
-# ✨ فعال‌سازی CORS برای همه دامنه‌ها (یا فقط گیت‌هاب خودت)
+# فعال‌سازی CORS برای همه دامنه‌ها
 CORS(app, resources={r"/*": {"origins": "*"}})
 
-# ✨ افزایش سقف حجم درخواست به ۵۰ مگابایت
+# افزایش سقف حجم درخواست
 app.config['MAX_CONTENT_LENGTH'] = 50 * 1024 * 1024
 
 @app.route('/')
